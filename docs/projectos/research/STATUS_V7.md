@@ -693,3 +693,8 @@ This document is a checkpoint, not a claim that research is complete.
 ## CU-PR-0008 SHA recheck checkpoint (2026-11-28T13:28Z)
 
 - `EVIDENCE_SHA_RECHECK_RPL59_V8.jsonl` (9 records): `CU-PR-0008` head `c780c639…` had no prior recheck. `CONFIRMED_WITH_CORRECTIONS`, confidence 0.94; exact SHA, closed/merged state and timestamps, body dependency literal and prerequisite #9482 merged state reproduced from primary REST. Five append-only corrections: unreproducible search-snippet provenance, "closed PR" vs closed-and-merged, interpretive claim, historical recheck note and prerequisite timestamp precision. Tests/builds NOT RUN.
+
+## Packagist coverage and owner-requested pause checkpoint (2026-11-28T13:48Z)
+
+- `COVERAGE_RPL64_V8.jsonl` (13 records): new Packagist REST search family (`packagist.org/search.json`, PHP/Composer lane), absent from all prior coverage files. Denominator is response `total` (index hits for the submitted query, not a topical count). 7 snippet queries + 2 labelled full single-package metadata extractions, 9 HTTP 200 with 0 errors, corpus-hit sum 329, 18 returned rows, 17 unique matched URLs, 3 scoped zero-result lanes (`wow64`, `ntoskrnl`, `reactos kernel`). Tokenization demonstrated: `q=reactos` total 146 with 0 of 5 rows containing literal "reactos". All runtime fields NOT RUN.
+- Owner requested pause after current tasks: the only enabled ProjectOS supervisor cron, `08b68a4bc9b8` (every 30m), was paused at `2026-11-28T13:44:16Z` and verified `enabled=false, state=paused`. All four implementation crons and the private orchestrator were already paused. No further subagent was dispatched; this artifact completes the in-flight work.
